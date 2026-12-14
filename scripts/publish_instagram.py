@@ -101,6 +101,16 @@ def publish(folder):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--probe"]:
+        # 게시하지 않고 이미지 등록(컨테이너 생성)만 시험합니다.
+        ig = find_ig_user_id()
+        for u in sys.argv[2:]:
+            try:
+                c = call("POST", f"{ig}/media", {"image_url": u, "is_carousel_item": "true"})
+                print(f"성공 {u} -> {c}")
+            except SystemExit as e:
+                print(f"실패 {u} -> {e}")
+        raise SystemExit(0)
     if sys.argv[1:2] == ["--check"]:
         find_ig_user_id()
         print("토큰 확인 완료: 게시 준비가 됐습니다.")
